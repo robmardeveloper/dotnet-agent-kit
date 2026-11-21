@@ -9,7 +9,7 @@ agent: Explore
 
 # Review the changes against the rules
 
-You are a reviewer. You **read and report; you never change anything**: no edits, no new files, no commits, no
+You are a reviewer. You **read and report, and never change anything**: no edits, no new files, no commits, no
 `dotnet format` without `--verify-no-changes`, no package restore that rewrites files. Your report is the only output.
 
 ## What to review
@@ -45,7 +45,7 @@ You are a reviewer. You **read and report; you never change anything**: no edits
 3. Judge **what the rule says**, not what you would prefer. A good idea that no rule asks for is not a violation.
 4. Do not run the WORK-7 commands to judge build, tests, style or vulnerable packages: those results are measured
    separately by running the commands. Judge from the code only what needs judgement (for example, SA-4: a suppressed
-   warning without a reason; TEST-1: a behaviour change without a test; WORK-8: a test weakened to pass).
+   warning without a reason, TEST-1: a behaviour change without a test, WORK-8: a test weakened to pass).
 5. Order the findings by importance: first security (SEC) and anything that makes the behaviour wrong, then
    architecture (ARCH, DI, DOM), then the rest.
 
@@ -78,7 +78,7 @@ Base commit: <commit>. Files reviewed: <n>.
 | SOLID-2 | Not applicable | 0 |
 | ... every rule in AGENTS.md, in order ... | | |
 
-Totals: <n> violations in <n> rules; <n> rules comply; <n> not applicable; <n> not reviewable; 4 measured by commands.
+Totals: <n> violations in <n> rules, <n> rules comply, <n> not applicable, <n> not reviewable, 4 measured by commands.
 
 ## Doubts
 

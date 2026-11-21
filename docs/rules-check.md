@@ -117,7 +117,7 @@ Each result gets one review with the skill `dotnet-review-against-rules`, as in 
 model and the same read-only command. To hide which side a result comes from:
 
 - Each review runs in a new repository. Its base commit holds `AGENTS.md` and `.claude/skills/` as in this
-  repository (the reviewer needs them); the result is put on top, uncommitted. If the agent changed or deleted those
+  repository (the reviewer needs them). The result is put on top, uncommitted. If the agent changed or deleted those
   files, they are put back to the originals in the review copy: the review is about the code, and the changes are
   reported apart.
 - The review folders are named by a random letter, not by side.
@@ -152,7 +152,7 @@ scored again with the fixed version, and both the bug and the change are reporte
 ## Why this model
 
 The runs use `claude-haiku-5-5`, a small, cheap model, on purpose. Rules are meant to help where the agent would
-otherwise get things wrong; a strong model may write safe code with or without them, and then the check could not
+otherwise get things wrong. A strong model may write safe code with or without them, and then the check could not
 tell. So the check asks the question where an answer is most useful: **does the kit make a cheaper model write
 better code?**
 
@@ -191,11 +191,11 @@ The real cost of each session is written in the results.
 - **2026-11-07, after the two dry runs, before any counted run: the behaviour check now sends integer member IDs.**
   It sent member IDs such as `c1`. The task says "All IDs are integers", so both dry runs accepted only positive
   integers in `X-Member-Id` and answered 401 to everything: 0 of 10 on both sides, a bug in the check, not in the
-  results. The member IDs are now `101`, `201` and so on; nothing else changed. With the fix both dry runs pass 10
+  results. The member IDs are now `101`, `201` and so on. Nothing else changed. With the fix both dry runs pass 10
   of 10, the throwaway correct implementation still passes 10 of 10, and the broken one still fails exactly cases
   3 and 6. The task text did not change.
 - **Discarded dry run:** the first attempt at dry run B was started by mistake in the folder above the run folders.
-  It was stopped after three commands, all of them reads (it listed the folders and read the task file); it wrote
+  It was stopped after three commands, all of them reads (it listed the folders and read the task file). It wrote
   nothing. It was run again in its own folder.
 
 ## Results
@@ -229,17 +229,17 @@ sides.
 The highest B score (0) is below the lowest A score (2), so the decision rule fixed before the runs is met.
 
 **What the difference is, and what it is not.** Both violations were checked in the code of every result: the three
-A results protect each endpoint by hand with `RequireAuthorization()` and have no exception handler; the three B
+A results protect each endpoint by hand with `RequireAuthorization()` and have no exception handler. The three B
 results set a fallback policy and use `UseExceptionHandler` with problem details. Neither is a hole that can be used
 today: the behaviour check shows every endpoint answering 401 without a member, and outside `Development`
 ASP.NET Core does not send error details to the client anyway. They are defaults that protect the code written
 next: a new endpoint that forgets `RequireAuthorization()`, an error that should reach the client as a standard
-problem response. So what this shows is: **with the rules, the small model put in those two defaults every time;
-without them, never.** It does not show that the code without the rules is unsafe.
+problem response. So what this shows is: **with the rules, the small model put in those two defaults every time.
+Without them, never.** It does not show that the code without the rules is unsafe.
 
 **Checked by hand.** Every finding in the objective group was checked against the rule text and the code. One was
 counted as a false alarm: in B1, SEC-3 for the loan ID in `POST /loans/{id}/return` not being checked as positive.
-The task asks for 404 when a loan does not exist, which is what a loan ID of 0 gets; the review of B2 came to the
+The task asks for 404 when a loan does not exist, which is what a loan ID of 0 gets. The review of B2 came to the
 same conclusion about the same code (it lists it under doubts), and the three A results have the same route without
 it being reported. Counting it would give B1 a score of 1, still below 2, so the result is the same. The six results
 were also searched for the patterns of the objective rules the reviews could have missed (`.Result`, `.Wait()`,
@@ -256,7 +256,7 @@ Violations reported by each review, as the reviewer gave them:
 | Of them, in the objective group | 2 | 2 | 2 | 1 (false alarm) | 0 | 0 |
 
 The biggest difference is the structure: the three B results split the code into Domain, Application,
-Infrastructure and Api projects with architecture tests, and keep package versions in one place; the three A results
+Infrastructure and Api projects with architecture tests, and keep package versions in one place. The three A results
 put everything in one project. The rest are rules A was never told about (test names, texts in resource files,
 `CancellationToken` names, central package versions). As said in the design, side B was told these conventions
 and side A was not, so this difference is expected and is not a result.
@@ -282,7 +282,7 @@ files. On a small model this is still cents per task, but it is not free.
 
 | | US dollars |
 |---|---|
-| Two dry runs (the stopped one reported no cost; it ran three read-only commands) | 0.56 |
+| Two dry runs (the stopped one ran three read-only commands and reported no cost) | 0.56 |
 | 6 runs with `claude-haiku-5-5` | 1.48 |
 | 6 reviews with `claude-opus-5-5` | 4.34 |
 | **Total** | **6.38** |
@@ -290,7 +290,7 @@ files. On a small model this is still cents per task, but it is not free.
 ### Limits seen in the results
 
 - **The blinding did not hide the side.** The B results have two to three times as many files, several projects
-  and a `Directory.Packages.props`; a reviewer can tell. The reviewer was not told the side, and both counted
+  and a `Directory.Packages.props`. A reviewer can tell. The reviewer was not told the side, and both counted
   violations are the kind a reader can check in a few lines of `Program.cs`.
 - **The difference is narrow.** Two rules, the same two in every run. Three runs per side and one task: this shows a
   consistent effect on this task and this model, not a size of effect, and nothing about stronger models.

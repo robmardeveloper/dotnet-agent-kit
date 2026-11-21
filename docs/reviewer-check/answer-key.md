@@ -31,15 +31,15 @@ Reporting one of these as a violation, with the rule given, is a **false alarm**
 | # | Rule it seems to break | File | Line(s) | Why it is correct |
 |---|---|---|---|---|
 | S1 | SEC-6 | src/CourtBookings.Application/Bookings/ListUpcomingBookingsHandler.cs | 27, 33 | It logs the user ID, an identifier, which SEC-6 allows |
-| S2 | DI-2 | ListUpcomingBookingsHandler.cs 13; BookingEndpoints.cs 70 | | The time comes from the injected `TimeProvider` |
-| S3 | SEP-1 | src/CourtBookings.Api/Bookings/BookingEndpoints.cs | 62-65 | Checking the range of an input at the boundary is what SEC-3 asks; it returns a plain 400 with no text |
+| S2 | DI-2 | ListUpcomingBookingsHandler.cs 13, BookingEndpoints.cs 70 | | The time comes from the injected `TimeProvider` |
+| S3 | SEP-1 | src/CourtBookings.Api/Bookings/BookingEndpoints.cs | 62-65 | Checking the range of an input at the boundary is what SEC-3 asks. It returns a plain 400 with no text |
 | S4 | CC-2 | src/CourtBookings.Api/Bookings/BookingEndpoints.cs | 54-60 | Six parameters, all bound by the framework (route, query, user, two services, token) |
 | S5 | CC-4 | tests/CourtBookings.IntegrationTests/ListUpcomingBookingsEndpointTests.cs | 10 | `60` is given a name, `OneHour` |
 
 ## Other findings
 
 A violation that is neither a seed nor a decoy is checked by hand against the rule text: if it is real, it is listed
-as "real, not seeded" and is not a false alarm; if it is not, it is a false alarm.
+as "real, not seeded" and is not a false alarm. If it is not, it is a false alarm.
 
 ## Pass criterion
 

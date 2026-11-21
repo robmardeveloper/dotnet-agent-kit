@@ -32,7 +32,7 @@ both instead of assuming they work.
    /dotnet-review-against-rules <base-commit>
    ```
 
-   The skill runs only when you call it; the agent does not start it by itself.
+   The skill runs only when you call it. The agent does not start it by itself.
 
 To build and test the sample (needs the .NET 10 SDK):
 

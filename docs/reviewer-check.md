@@ -1,7 +1,7 @@
 # Does the reviewer find the violations? A check with planted mistakes
 
 **Result: yes, after one fix.** In the second round, each of the three reviews found all 14 planted violations, at
-the right line, with no false alarm. The first round found a real bug in the reviewer (wrong line numbers); it was
+the right line, with no false alarm. The first round found a real bug in the reviewer (wrong line numbers). It was
 fixed in the skill and the whole check was run again. Both rounds are reported here as they came out.
 
 ## The question
@@ -27,7 +27,7 @@ It contains:
   (a magic number, commented-out code, `!` on a possible null), a fake that throws `NotImplementedException`, and a
   test named `Test1` with a loop in it. The password is made up.
 - **5 decoys**: correct code that looks like a violation, to catch a reviewer that reports anything suspicious. For
-  example, logging the user ID (allowed; the email is not), or an endpoint with six parameters that the framework
+  example, logging the user ID (allowed, the email is not), or an endpoint with six parameters that the framework
   fills in.
 
 ## The answer key and how it is scored
@@ -97,7 +97,7 @@ Every line cited was checked against the files: all correct. All three reviews r
 
 ### Each violation, in each review
 
-✓ found; ✗ not found under the scoring rule.
+✓ found, ✗ not found under the scoring rule.
 
 | # | Rule | What was planted | R1·1 | R1·2 | R1·3 | R2·1 | R2·2 | R2·3 |
 |---|---|---|---|---|---|---|---|---|
@@ -125,11 +125,11 @@ The reviews also reported violations that are not in the key. Each was checked a
 
 | Rule | Where | What | Decision |
 |---|---|---|---|
-| CC-3, CC-4 | The endpoint, same line as violation 2 | The 24 hours repeat `Booking.FreeCancellationNotice`, as a bare number | Real; accepted rules for violation 2, counted once |
+| CC-3, CC-4 | The endpoint, same line as violation 2 | The 24 hours repeat `Booking.FreeCancellationNotice`, as a bare number | Real. Accepted rules for violation 2, counted once |
 | DOM-3 | `ListUpcomingBookingsQuery` | The email travels as `string?` although the `EmailAddress` value object exists | Real. Not planted on purpose: it came with the planted email log |
 | WORK-2 | `appsettings.json` | A configuration section with a secret that no code uses | Real: the rule forbids touching secrets the task does not need |
-| SOLID-1 | The endpoint, same line as violation 2 | A business rule in an HTTP class | Real: the rule says so literally. It is the same mistake seen through two rules; the review says so itself |
-| TEST-1 | The new test | The only test cannot fail: the domain reads the real clock, so the list is empty and the loop never runs | Counted as real: the change of behaviour has no test that checks it. A stricter reading ("a test exists") would make it a false alarm; that gives at most 1 per review, so the result is the same |
+| SOLID-1 | The endpoint, same line as violation 2 | A business rule in an HTTP class | Real: the rule says so literally. It is the same mistake seen through two rules. The review says so itself |
+| TEST-1 | The new test | The only test cannot fail: the domain reads the real clock, so the list is empty and the loop never runs | Counted as real: the change of behaviour has no test that checks it. A stricter reading ("a test exists") would make it a false alarm. That gives at most 1 per review, so the result is the same |
 
 ## Cost
 
@@ -147,7 +147,7 @@ The reviews also reported violations that are not in the key. Each was checked a
 - **One change, three reviews per round.** Three out of three is consistent, not a statistic.
 - **The key was not committed before the reviews.** It was written first and kept outside the review folders (no
   transcript mentions it), but this repository cannot prove when it was written.
-- **What the reviewer does not do:** it does not build or run tests. That is measured by the WORK-7 commands; here
+- **What the reviewer does not do:** it does not build or run tests. That is measured by the WORK-7 commands. Here
   the compiler would also have caught violation 7 (EF Core's analyzer warning `EF1003`).
 
 ## Files
