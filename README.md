@@ -1,5 +1,7 @@
 # dotnet-agent-kit: clean .NET rules for AI coding agents
 
+[![CI](https://github.com/robmardeveloper/dotnet-agent-kit/actions/workflows/ci.yml/badge.svg)](https://github.com/robmardeveloper/dotnet-agent-kit/actions/workflows/ci.yml)
+
 An `AGENTS.md` with 62 concrete, checkable rules for writing .NET code with an AI coding agent, a read-only skill
 that reviews a change against those rules, and two documented checks of how far each one can be trusted.
 

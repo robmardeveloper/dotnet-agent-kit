@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sample:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: sample
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: sample/global.json
+
+      - name: Build
+        run: dotnet build CourtBookings.sln -c Release
+
+      - name: Test
+        run: dotnet test --solution CourtBookings.sln -c Release --no-build
+
+      - name: Vulnerable packages
+        run: |
+          dotnet list CourtBookings.sln package --vulnerable --include-transitive | tee vulnerable.txt
+          if grep -q "has the following vulnerable packages" vulnerable.txt; then exit 1; fi
