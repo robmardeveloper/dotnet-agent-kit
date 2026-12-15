@@ -31,11 +31,12 @@ builder.Services.AddExceptionHandler<BookingRuleExceptionHandler>();
 
 var app = builder.Build();
 
-app.UseExceptionHandler();
+// Localization first, so the exception handler answers in the client's language too.
 app.UseRequestLocalization(options => options
     .AddSupportedCultures("en", "es")
     .AddSupportedUICultures("en", "es")
     .SetDefaultCulture("en"));
+app.UseExceptionHandler();
 app.UseAuthentication();
 app.UseAuthorization();
 
