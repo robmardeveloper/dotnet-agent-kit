@@ -66,6 +66,11 @@ three times with them. A reviewer that did not know which was which reviewed all
 This is a narrow result: one task, one small model, three runs per side. It shows a consistent effect on that task,
 not that the rules make code better in general, and nothing about larger models.
 
+**A known gap in the sample.** The sample checks that a court is free and then saves the booking, with nothing in
+the database to stop two requests that arrive at the same moment from booking the same slot. Neither the rules nor the
+reviewer caught it. It stays as it is because the checks above were run against this exact code. In a real system the
+fix is a constraint in the database (or a serializable transaction) and a test that sends two bookings at once.
+
 ## Cost of the checks
 
 The two checks cost about 9.5 US dollars in API usage in total (3.13 for the reviewer check, 6.38 for the rules
